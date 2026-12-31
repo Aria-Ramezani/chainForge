@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aria-Ramezani/chainForge/main/schemas/engineering-task.schema.json",
+  "title": "ChainForge Engineering Task",
+  "description": "Structured task specification produced during ChainForge Stage 1–6 compilation.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "intent",
+    "promptMode",
+    "outputMode",
+    "objective",
+    "repository",
+    "routedDomains",
+    "scope",
+    "outOfScope",
+    "securityInvariants",
+    "risks",
+    "acceptanceCriteria",
+    "stopConditions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "taskId": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "new_feature",
+        "existing_feature_modification",
+        "bug_fixing",
+        "security_vulnerability",
+        "architecture_design",
+        "smart_contract_development",
+        "blockchain_integration",
+        "performance_optimization",
+        "refactoring",
+        "testing",
+        "audit",
+        "deployment",
+        "documentation",
+        "research",
+        "debugging"
+      ]
+    },
+    "promptMode": { "type": "string", "enum": ["A", "B", "C", "D", "E", "F", "G", "H"] },
+    "outputMode": {
+      "type": "string",
+      "enum": ["DIRECT_ENGINEERING", "PROMPT_ONLY", "RESEARCH_AND_RECOMMENDATION"]
+    },
+    "objective": { "type": "string", "minLength": 10 },
+    "repository": {
+      "type": "object",
+      "required": ["name", "verificationStatus"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "branch": { "type": "string" },
+        "commitSha": { "type": "string" },
+        "phase": { "type": "string" },
+        "stage": { "type": "string" },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED_EXTERNAL"]
+        }
+      }
+    },
+    "routedDomains": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "routedWorkflows": { "type": "array", "items": { "type": "string" } },
+    "routedChecklists": { "type": "array", "items": { "type": "string" } },
+    "applicableAdrs": { "type": "array", "items": { "type": "string" } },
+    "scope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "outOfScope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "securityInvariants": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "severity", "rationale", "mitigation"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "security",
+              "privacy",
+              "financial",
+              "cryptographic",
+              "compatibility",
+              "architectural",
+              "dependency",
+              "operational",
+              "regression"
+            ]
+          },
+          "severity": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+          "rationale": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "acceptanceCriteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "stopConditions": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "sources", "resolution"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "type": "string", "enum": ["MISSING", "CONFLICT", "HARD_STOP"] },
+          "sources": { "type": "array", "items": { "type": "string" } },
+          "resolution": { "type": "string" }
+        }
+      }
+    }
+  }
+}

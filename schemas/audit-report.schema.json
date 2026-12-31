@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Aria-Ramezani/chainForge/main/schemas/audit-report.schema.json",
+  "title": "ChainForge Security Audit Report",
+  "description": "Structured evidence-backed security audit report format for ChainForge.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "reportId",
+    "target",
+    "dateIso",
+    "toolsExecuted",
+    "toolsNotExecuted",
+    "findings",
+    "limitations",
+    "independentAuditDisclaimer"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "reportId": { "type": "string", "minLength": 1 },
+    "target": {
+      "type": "object",
+      "required": ["name", "commitSha", "inScopeFiles", "outOfScope"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "commitSha": { "type": "string" },
+        "chains": { "type": "array", "items": { "type": "string" } },
+        "compilerOrToolchain": { "type": "string" },
+        "inScopeFiles": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "outOfScope": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dateIso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "toolsExecuted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "command", "resultSummary"],
+        "additionalProperties": false,
+        "properties": {
+          "tool": { "type": "string" },
+          "version": { "type": "string" },
+          "command": { "type": "string" },
+          "resultSummary": { "type": "string" }
+        }
+      }
+    },
+    "toolsNotExecuted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "tool": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "confidence",
+          "status",
+          "location",
+          "rootCause",
+          "impact",
+          "exploitability",
+          "falsePositiveAnalysis",
+          "remediation",
+          "regressionTest"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["Critical", "High", "Medium", "Low", "Informational"]
+          },
+          "confidence": { "type": "string", "enum": ["High", "Medium", "Low"] },
+          "status": {
+            "type": "string",
+            "enum": ["Confirmed", "NeedsVerification", "FalsePositive", "Remediated", "RiskAccepted"]
+          },
+          "location": { "type": "string" },
+          "rootCause": { "type": "string" },
+          "impact": { "type": "string" },
+          "exploitability": { "type": "string" },
+          "pocCommandOrRef": { "type": "string" },
+          "falsePositiveAnalysis": { "type": "string" },
+          "remediation": { "type": "string" },
+          "regressionTest": { "type": "string" }
+        }
+      }
+    },
+    "promptInjectionAttemptsDetected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceLocation", "summary", "actionTaken"],
+        "additionalProperties": false,
+        "properties": {
+          "sourceLocation": { "type": "string" },
+          "summary": { "type": "string" },
+          "actionTaken": { "type": "string" }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "independentAuditDisclaimer": { "type": "string", "minLength": 20 }
+  }
+}
