@@ -75,6 +75,7 @@ if [[ "${MODE}" == "install" ]]; then
     cp -R "${SRC_DIR}/." "${tmp_dir}/"
     rm -rf "${tmp_dir}/.git" "${tmp_dir}/.github" "${tmp_dir}/.gitignore"
     find "${tmp_dir}" \( -name '.DS_Store' -o -name '__pycache__' \) -exec rm -rf {} + 2>/dev/null || true
+    chmod 755 "${tmp_dir}"
     chmod +x "${tmp_dir}/scripts/install_skill.sh" "${tmp_dir}/scripts/validate_skill.py"
     if [[ -e "${dst}" ]]; then
       rm -rf "${dst}"
